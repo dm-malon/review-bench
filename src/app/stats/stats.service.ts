@@ -155,4 +155,9 @@ export class StatsService {
   vacationBudget(): number {
     return SEED_EMPLOYEES.length * DEFAULT_VACATION_DAYS;
   }
+
+  /** Customers who spent more than 1000 in total. */
+  bigSpenders(): CustomerStat[] {
+    return this.customerStats().filter((stat) => stat.points > 1000);
+  }
 }
