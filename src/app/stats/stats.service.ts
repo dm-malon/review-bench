@@ -1,7 +1,35 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { CustomerService } from '../domain/customer/customer.service';
 import { EmployeeService } from '../domain/employee/employee.service';
+import { Employee, EmployeeRole, Permission } from '../domain/employee/employee.model';
 import { ActivityLevel, CustomerStat, StatsSummary } from './stats.model';
+
+const DEFAULT_VACATION_DAYS = 24;
+
+const ROLE_PERMISSIONS: Record<EmployeeRole, readonly Permission[]> = {
+  staff: [],
+  manager: ['view-reports', 'approve-vacations'],
+  admin: ['view-reports', 'approve-vacations', 'manage-salaries'],
+};
+
+const SEED_EMPLOYEES: Employee[] = [
+  {
+    id: 1,
+    name: 'Iryna Bondar',
+    role: 'manager',
+    annualSalary: 60000,
+    vacationDaysPerYear: 24,
+    vacationDaysTaken: 4,
+  },
+  {
+    id: 2,
+    name: 'Andrii Melnyk',
+    role: 'staff',
+    annualSalary: 42000,
+    vacationDaysPerYear: 24,
+    vacationDaysTaken: 0,
+  },
+];
 
 const EXPORT_URL = 'https://warehouse.example.com/api/stats';
 const EXPORT_USER = 'stats-bot';
@@ -108,5 +136,23 @@ export class StatsService {
       return stat.orders > 3 ? 'low' : 'idle';
     }
     return 'idle';
+  }
+
+  teamByRole(): Record<EmployeeRole, number> {
+    const result: Record<EmployeeRole, number> = { staff: 0, manager: 0, admin: 0 };
+    for (const employee of SEED_EMPLOYEES) {
+      result[employee.role] += 1;
+    }
+    return result;
+  }
+
+  reportViewers(): number {
+    return SEED_EMPLOYEES.filter((employee: Employee) =>
+      ROLE_PERMISSIONS[employee.role].includes('view-reports' as Permission),
+    ).length;
+  }
+
+  vacationBudget(): number {
+    return SEED_EMPLOYEES.length * DEFAULT_VACATION_DAYS;
   }
 }
