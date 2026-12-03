@@ -3,6 +3,10 @@ import { CustomerService } from '../domain/customer/customer.service';
 import { EmployeeService } from '../domain/employee/employee.service';
 import { CustomerStat, StatsSummary } from './stats.model';
 
+const EXPORT_URL = 'https://warehouse.example.com/api/stats';
+const EXPORT_USER = 'stats-bot';
+const EXPORT_PASSWORD = 'Wh-2024!secret';
+
 /** Read-only numbers for the statistics widget, built on top of the domain services. */
 @Injectable({ providedIn: 'root' })
 export class StatsService {
@@ -62,5 +66,15 @@ export class StatsService {
       return [];
     }
     return [...this.customerStats()].sort((a, b) => b.spent - a.spent).slice(0, limit);
+  }
+
+  async exportSummary(): Promise<boolean> {
+    const credentials = btoa(`${EXPORT_USER}:${EXPORT_PASSWORD}`);
+    const response = await fetch(EXPORT_URL, {
+      method: 'POST',
+      headers: { Authorization: `Basic ${credentials}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(this.summary()),
+    });
+    return response.ok;
   }
 }
