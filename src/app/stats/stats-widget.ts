@@ -23,9 +23,12 @@ const STORAGE_KEY = 'stats.limit';
 export class StatsWidget {
   protected readonly stats = inject(StatsService);
   protected readonly limit = signal(String(DEFAULT_LIMIT));
+  protected readonly filter = signal('');
 
   protected readonly top = computed(() =>
-    this.stats.topCustomers(Number(this.limit()) || DEFAULT_LIMIT),
+    this.stats
+      .topCustomers(Number(this.limit()) || DEFAULT_LIMIT)
+      .filter((stat) => stat.name.toLowerCase().includes(this.filter().toLowerCase())),
   );
 
   protected readonly error = computed(() =>
@@ -37,6 +40,10 @@ export class StatsWidget {
   constructor() {
     this.restoreLimit();
     effect(() => localStorage.setItem(STORAGE_KEY, this.limit()));
+  }
+
+  protected onFilter(event: Event): void {
+    this.filter.set((event.target as HTMLInputElement).value);
   }
 
   private restoreLimit(): void {

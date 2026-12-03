@@ -17,6 +17,13 @@
     <p class="stats__error" role="alert">{{ message }}</p>
   }
 
+  <input
+    class="stats__filter"
+    type="text"
+    placeholder="Filter by name"
+    (input)="onFilter($event)"
+  />
+
   <ol class="stats__top">
     @for (stat of top(); track stat.customerId) {
       <li>
