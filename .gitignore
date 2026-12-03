@@ -17,3 +17,4 @@ review.md
 # IDE
 .idea/
 .vscode/
+bench-results/

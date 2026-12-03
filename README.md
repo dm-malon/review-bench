@@ -18,12 +18,15 @@ A demo bench for automated code review, built step by step:
 | R4  | No empty `catch`                                          | everything except `tools/`         |
 | R5  | Text inputs use the internal `<app-input>` only           | UI code in `src/`                  |
 | R6  | Customer / employee logic stays in their domain services  | `src/**/*.ts` outside `domain/`    |
+| R7  | Names say what the code really does                       | `src/**/*.ts`                      |
+| R8  | Comments match the code                                   | `src/**/*.ts`                      |
+| R9  | Messages for users are clear                              | `src/**/*.ts`, `src/**/*.html`     |
 
 To add a rule, append an object to `rules` in `review-rules.json`:
 
 ```json
 {
-  "id": "R7",
+  "id": "R10",
   "title": "Short name",
   "description": "What is a violation. Sent to the model as is.",
   "notAViolation": "What looks similar but is fine. Optional, but small models need it.",

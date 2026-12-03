@@ -1,0 +1,58 @@
+{
+  "tolerance": 1,
+  "cases": [
+    {
+      "ref": "main",
+      "path": "src/user-utils.ts",
+      "note": "R1-R4 violations; traps: console.error (L28), a catch that handles the error (L27)",
+      "expect": [
+        { "rule": "R1", "line": 8 },
+        { "rule": "R4", "line": 11 },
+        { "rule": "R2", "line": 16 },
+        { "rule": "R3", "line": 17 }
+      ]
+    },
+    {
+      "ref": "feature/feedback-form",
+      "path": "src/app/feedback/feedback-form.html",
+      "note": "PR #2: native <input> and <textarea>; trap: a checkbox (L20)",
+      "expect": [
+        { "rule": "R5", "line": 6, "to": 11 },
+        { "rule": "R5", "line": 16 }
+      ]
+    },
+    {
+      "ref": "feature/feedback-form",
+      "path": "src/app/feedback/feedback-form.ts",
+      "note": "PR #2 component class: clean",
+      "expect": []
+    },
+    {
+      "ref": "feature/report-service",
+      "path": "src/app/reports/report.service.ts",
+      "note": "PR #3: re-implements loyalty points, monthly salary and permissions; trap: calls remainingVacationDays (L32)",
+      "expect": [
+        { "rule": "R6", "line": 17, "to": 18 },
+        { "rule": "R6", "line": 27 },
+        { "rule": "R6", "line": 37 }
+      ]
+    },
+    {
+      "ref": "feature/promo-codes",
+      "path": "src/app/promotions/promo-code.service.ts",
+      "note": "Demo: misleading names, a lying comment, a technical message; traps: a correct JSDoc (L18, L45), a clear message (L53)",
+      "expect": [
+        { "rule": "R9", "line": 21 },
+        { "rule": "R7", "line": 26, "to": 29 },
+        { "rule": "R8", "line": 32, "to": 33 },
+        { "rule": "R7", "line": 37, "to": 42 }
+      ]
+    },
+    { "ref": "main", "path": "src/app/app.ts", "note": "clean", "expect": [] },
+    { "ref": "main", "path": "src/app/app.html", "note": "clean", "expect": [] },
+    { "ref": "main", "path": "src/app/domain/customer/customer.service.ts", "note": "clean", "expect": [] },
+    { "ref": "main", "path": "src/app/domain/employee/employee.service.ts", "note": "clean", "expect": [] },
+    { "ref": "main", "path": "src/app/shared/ui/input/app-input.ts", "note": "clean", "expect": [] },
+    { "ref": "main", "path": "src/app/shared/ui/input/app-input.html", "note": "clean", "expect": [] }
+  ]
+}

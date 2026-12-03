@@ -72,6 +72,45 @@
         "src/app/domain/customer/customer.service.ts",
         "src/app/domain/employee/employee.service.ts"
       ]
+    },
+    {
+      "id": "R7",
+      "title": "Names say what the code really does",
+      "description": "The name of a function, method or variable must not promise behaviour the code does not have. Report ONLY clear contradictions that would make a reader expect something different: a getter or an `is`/`has`/`can` check that also changes state (saves, adds to a collection, sends a request), `getTotal` that returns an average, `isExpired` that checks something other than expiry, or a meaningless name such as `data`, `temp`, `flag`, `doStuff`. Quote the line where the misleading name is declared and explain what the code really does.",
+      "notAViolation": "Names that are reasonable even if they could be more precise; a component or wrapper method named after the service method it calls (`addCustomer()` that calls `customers.addCustomer()` and then updates the form); Angular APIs such as `input()`, `model()`, `output()` and their usual names (`value`, `label`); short conventional names in small scopes (`i`, `item`, `acc`).",
+      "files": [
+        "src/**/*.ts"
+      ],
+      "exclude": [
+        "src/**/*.spec.ts"
+      ]
+    },
+    {
+      "id": "R8",
+      "title": "Comments match the code",
+      "description": "Every comment and JSDoc must describe what the code actually does. Report ONLY factual contradictions between a comment and the code next to it: wrong numbers or limits (the comment says 30% but the code caps at 50), a behaviour the code does not have (the comment says case-insensitive but the code is case-sensitive), or parameters and return values that no longer fit. Quote the misleading comment and say what the code does instead.",
+      "notAViolation": "A comment that is correct but brief or simplified (\"the team's text input\" for an input that also supports email or number); a missing comment; TODO notes.",
+      "files": [
+        "src/**/*.ts"
+      ],
+      "exclude": [
+        "src/**/*.spec.ts"
+      ],
+      "anchor": "//|/\\*|^\\s*\\*"
+    },
+    {
+      "id": "R9",
+      "title": "Messages for users are clear",
+      "description": "Text that is shown to users (error and validation messages, labels, notifications) must say in plain English what happened and, when it is not obvious, what to do next. A violation is a user-facing message with technical details or internal codes (`ERR_PROMO_FMT`, `regex mismatch`, `null`, `500`, stack traces, variable names), a message that does not explain the problem (`Error`, `Something failed`), or an obvious typo. Quote the string literal.",
+      "notAViolation": "Messages that are short but clear (`Customer name is required.`, `Order amount must be positive.`); a generic fallback for unexpected errors (`Could not add the customer.`); text that is only logged or thrown for developers and never shown to users; test strings.",
+      "files": [
+        "src/**/*.ts",
+        "src/**/*.html"
+      ],
+      "exclude": [
+        "src/**/*.spec.ts"
+      ],
+      "anchor": "['\"`]"
     }
   ]
 }

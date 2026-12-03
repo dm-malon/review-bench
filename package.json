@@ -15,7 +15,8 @@
     "test:ci": "ng test --watch=false --coverage --coverage-reporters=lcov --coverage-reporters=text-summary",
     "review": "node tools/llm-review/src/cli.ts",
     "review:prs": "node tools/llm-review/src/pr-cli.ts",
-    "typecheck": "tsc -p tools/tsconfig.json"
+    "typecheck": "tsc -p tools/tsconfig.json",
+    "bench": "node tools/llm-review/src/bench-cli.ts"
   },
   "dependencies": {
     "@angular/common": "^22.2.0",
