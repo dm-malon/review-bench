@@ -53,6 +53,9 @@ export class StatsService {
   });
 
   topCustomers(limit: number): CustomerStat[] {
+    if (limit == 0) {
+      return [];
+    }
     return [...this.customerStats()].sort((a, b) => b.spent - a.spent).slice(0, limit);
   }
 }
