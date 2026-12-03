@@ -1,0 +1,22 @@
+<section class="stats">
+  <h2>Statistics</h2>
+
+  <dl class="stats__summary">
+    <dt>Customers</dt>
+    <dd>{{ stats.summary().customers }}</dd>
+    <dt>Revenue</dt>
+    <dd>{{ stats.summary().revenue | number: '1.2-2' }}</dd>
+    <dt>Average order</dt>
+    <dd>{{ stats.summary().averageOrder | number: '1.2-2' }}</dd>
+    <dt>Monthly payroll</dt>
+    <dd>{{ stats.summary().monthlyPayroll | number: '1.2-2' }}</dd>
+  </dl>
+
+  <app-input label="Show top customers" type="number" [(value)]="limit" />
+
+  <ol class="stats__top">
+    @for (stat of top(); track stat.customerId) {
+      <li>{{ stat.name }} · {{ stat.spent | number: '1.2-2' }} · {{ stat.points }} points</li>
+    }
+  </ol>
+</section>
