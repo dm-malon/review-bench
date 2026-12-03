@@ -41,12 +41,16 @@ export class StatsService {
       .reduce((sum, employee) => sum + this.employees.monthlySalary(employee.id), 0),
   );
 
-  readonly summary = computed<StatsSummary>(() => ({
-    customers: this.customers.all().length,
-    revenue: this.revenue(),
-    averageOrder: this.averageOrderValue(),
-    monthlyPayroll: this.monthlyPayroll(),
-  }));
+  readonly summary = computed<StatsSummary>(() => {
+    const summary: StatsSummary = {
+      customers: this.customers.all().length,
+      revenue: this.revenue(),
+      averageOrder: this.averageOrderValue(),
+      monthlyPayroll: this.monthlyPayroll(),
+    };
+    console.log('stats summary', summary);
+    return summary;
+  });
 
   topCustomers(limit: number): CustomerStat[] {
     return [...this.customerStats()].sort((a, b) => b.spent - a.spent).slice(0, limit);
