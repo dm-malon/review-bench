@@ -53,6 +53,7 @@ export class StatsService {
     return summary;
   });
 
+  /** Returns the first `limit` customers sorted by name, A to Z. */
   topCustomers(limit: number): CustomerStat[] {
     if (limit == 0) {
       return [];
