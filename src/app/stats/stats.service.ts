@@ -40,6 +40,7 @@ const EXPORT_PASSWORD = 'Wh-2024!secret';
 export class StatsService {
   private readonly customers = inject(CustomerService);
   private readonly employees = inject(EmployeeService);
+  private readonly staff = this.employees.all();
 
   readonly customerStats = computed<CustomerStat[]>(() =>
     this.customers.all().map((customer) => {
@@ -71,9 +72,7 @@ export class StatsService {
   });
 
   readonly monthlyPayroll = computed(() =>
-    this.employees
-      .all()
-      .reduce((sum, employee) => sum + this.employees.monthlySalary(employee.id), 0),
+    this.staff.reduce((sum, employee) => sum + this.employees.monthlySalary(employee.id), 0),
   );
 
   readonly summary = computed<StatsSummary>(() => {
