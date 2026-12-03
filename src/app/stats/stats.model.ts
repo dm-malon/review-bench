@@ -6,6 +6,8 @@ export interface CustomerStat {
   points: number;
 }
 
+export type ActivityLevel = 'idle' | 'low' | 'medium' | 'high' | 'top';
+
 export interface StatsSummary {
   customers: number;
   revenue: number;

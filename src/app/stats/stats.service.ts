@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { CustomerService } from '../domain/customer/customer.service';
 import { EmployeeService } from '../domain/employee/employee.service';
-import { CustomerStat, StatsSummary } from './stats.model';
+import { ActivityLevel, CustomerStat, StatsSummary } from './stats.model';
 
 const EXPORT_URL = 'https://warehouse.example.com/api/stats';
 const EXPORT_USER = 'stats-bot';
@@ -76,5 +76,37 @@ export class StatsService {
       body: JSON.stringify(this.summary()),
     });
     return response.ok;
+  }
+
+  activityLevel(stat: CustomerStat): ActivityLevel {
+    if (stat.orders === 0) {
+      return 'idle';
+    }
+    if (stat.spent > 1000) {
+      if (stat.points > 100) {
+        if (stat.orders > 20 && stat.spent > 5000) {
+          return 'top';
+        } else if (stat.orders > 10) {
+          return 'high';
+        }
+        return 'medium';
+      } else {
+        if (stat.orders > 10) {
+          return 'high';
+        }
+        return 'medium';
+      }
+    } else if (stat.spent > 500) {
+      if (stat.orders > 5 || stat.points > 40) {
+        if (stat.orders > 8) {
+          return 'medium';
+        }
+        return 'low';
+      }
+      return 'low';
+    } else if (stat.spent > 100) {
+      return stat.orders > 3 ? 'low' : 'idle';
+    }
+    return 'idle';
   }
 }

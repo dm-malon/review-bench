@@ -19,7 +19,10 @@
 
   <ol class="stats__top">
     @for (stat of top(); track stat.customerId) {
-      <li>{{ stat.name }} · {{ stat.spent | number: '1.2-2' }} · {{ stat.points }} points</li>
+      <li>
+        {{ stat.name }} · {{ stat.spent | number: '1.2-2' }} · {{ stat.points }} points ·
+        {{ stats.activityLevel(stat) }}
+      </li>
     }
   </ol>
 </section>
