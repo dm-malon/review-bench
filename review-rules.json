@@ -58,7 +58,7 @@
     {
       "id": "R6",
       "title": "Keep customer and employee logic in their domain services",
-      "description": "Customer logic belongs only to CustomerService (src/app/domain/customer/customer.service.ts): customer profiles, orders, loyalty points and invoices. Employee logic belongs only to EmployeeService (src/app/domain/employee/employee.service.ts): hiring, salaries, vacations, roles and permissions. Any other service, component or function must not re-implement that logic, for example by calculating loyalty points, order totals, invoices, monthly salaries, remaining vacation days or role permissions, or by keeping its own list of customers or employees. It must inject CustomerService or EmployeeService and call their methods instead. Report the code that re-implements domain logic and name the existing method that should be used.",
+      "description": "Customer logic belongs only to CustomerService (src/app/domain/customer/customer.service.ts): customer profiles, orders, loyalty points and invoices. Employee logic belongs only to EmployeeService (src/app/domain/employee/employee.service.ts): hiring, salaries, vacations, roles and permissions. Any other service, component or function must not re-implement that logic, for example by calculating loyalty points, order totals, invoices, monthly salaries, remaining vacation days or role permissions, or by keeping its own list of customers or employees. It must inject CustomerService or EmployeeService and call their methods instead. Report the code that re-implements domain logic and name the existing method that should be used. Typical copies to report: `Math.floor(total / 10)` for loyalty points (use `CustomerService.loyaltyPoints()`), `annualSalary / 12` (use `EmployeeService.monthlySalary()`), summing order amounts (use `CustomerService.createInvoice()`), and a copied or hard-coded list of employees or customers such as `SEED_EMPLOYEES` (use `EmployeeService.all` / `CustomerService.all`).",
       "notAViolation": "Calling methods of CustomerService or EmployeeService; code that only displays data they return; logic that belongs to neither domain, such as formatting, sorting for display, or UI state.",
       "files": [
         "src/**/*.ts"
@@ -111,6 +111,47 @@
         "src/**/*.spec.ts"
       ],
       "anchor": "['\"`]"
+    },
+    {
+      "id": "R10",
+      "title": "No hard-coded credentials",
+      "description": "Do not write passwords, tokens, secrets or API keys as string literals in the code. A violation is a constant, variable or property whose name contains `password`, `secret`, `token` or `apiKey` and that is assigned a non-empty string literal, e.g. `const EXPORT_PASSWORD = 'abc123';`. Quote that line. Secrets must be read from configuration or the environment.",
+      "notAViolation": "Names without a secret in them (`STORAGE_KEY`, `EXPORT_URL`, `EXPORT_USER`); empty strings; values read from `process.env`, `inject(...)` or a config service; a function parameter named `token`; test strings.",
+      "anchor": "(?:PASSWORD|Password|password|SECRET|Secret|secret|TOKEN|Token|token|API_KEY|apiKey|api_key)\\w*['\"]?\\s*[:=]\\s*['\"][^'\"]+['\"]",
+      "files": [
+        "src/**/*.ts"
+      ],
+      "exclude": [
+        "src/**/*.spec.ts"
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "Read-only names must not change data",
+      "description": "A method whose name starts with `can`, `is`, `has`, `get` or `check` must only read data. A violation is such a method whose body calls a method that changes data: a call whose name starts with `add`, `book`, `request`, `set`, `update`, `save`, `delete`, `remove`, `assign`, `hire`, `send` or `post`, or an assignment to a field. Quote the line where the method is declared and name the changing call.",
+      "notAViolation": "Methods whose body only reads (`find`, `filter`, `map`, `reduce`, `includes`, signal reads such as `this.items()`); methods that start with another word, e.g. `addCustomer` or `requestVacation` themselves.",
+      "anchor": "^\\s*(?:(?:private|protected|public|async|static|export function)\\s+)*(?:can|is|has|get|check)[A-Z]\\w*\\s*\\([^)]*\\)\\s*(?::[^{]+)?\\{",
+      "files": [
+        "src/**/*.ts"
+      ],
+      "exclude": [
+        "src/**/*.spec.ts",
+        "src/app/domain/**"
+      ]
+    },
+    {
+      "id": "R12",
+      "title": "Do not freeze a signal in a class field",
+      "description": "Do not read an Angular signal once in a class field initializer, e.g. `private readonly staff = this.employees.all();`. The field keeps the value from the moment the class was created and never updates. A violation is a class-level field assigned the result of calling `this.<service>.<name>()` directly. Quote that line. Use `computed(() => this.<service>.<name>())` or read the signal where the value is needed.",
+      "notAViolation": "Fields assigned `inject(...)`, `signal(...)`, `computed(...)`, `input(...)`, `model(...)` or `toSignal(...)`; calls inside a method, constructor or `computed`; fields assigned a plain constant.",
+      "anchor": "^\\s{2}(?:private |protected |public )?(?:readonly )?\\w+\\s*=\\s*this\\.\\w+\\.\\w+\\(\\);",
+      "files": [
+        "src/**/*.ts"
+      ],
+      "exclude": [
+        "src/**/*.spec.ts",
+        "src/app/domain/**"
+      ]
     }
   ]
 }
