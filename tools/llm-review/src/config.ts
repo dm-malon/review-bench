@@ -19,7 +19,7 @@ export function createOllamaClient(): OllamaClient {
     url: process.env['OLLAMA_URL'] ?? 'http://localhost:11434',
     model: process.env['OLLAMA_MODEL'] ?? 'qwen2.5-coder:7b',
     timeoutMs: 5 * 60 * 1000,
-    contextTokens: 16384,
+    contextTokens: 8192,
   });
 }
 

@@ -39,6 +39,8 @@ export interface ContextFile {
 export interface Issue {
   line: number;
   rule: string;
+  /** The model's own verdict; items it marks as not a violation are rejected. */
+  violation: boolean;
   severity: Severity;
   evidence: string;
   message: string;

@@ -7,6 +7,10 @@ import type { Issue, RejectedIssue, Rule } from './types.ts';
 const LINES_BEFORE = 3;
 const LINES_AFTER = 8;
 
+/** Phrases a model uses when the code it lists is actually fine. */
+const NOTHING_TO_FIX =
+  /\bno (?:changes?|action|fix(?:es)?) (?:is |are )?(?:needed|required|necessary)\b|\b(?:is|are) (?:already )?(?:clear|correct|fine|compliant)\b|\bdoes not violate\b/i;
+
 /** Formatting-insensitive form: no whitespace, no trailing commas. */
 export function squash(text: string): string {
   return text.replace(/\s+/g, '').replace(/,(?=[)\]}])/g, '');
@@ -31,6 +35,13 @@ export function rejectReason(
   sourceLines: readonly string[],
   rulesById: ReadonlyMap<string, Rule>,
 ): string | null {
+  if (!issue.violation) {
+    return 'the model itself marked it as not a violation';
+  }
+  // Small models sometimes list compliant code with "violation": true and then say so in words.
+  if (NOTHING_TO_FIX.test(`${issue.message} ${issue.suggestion ?? ''}`)) {
+    return 'the model itself says nothing needs to change';
+  }
   const rule = rulesById.get(issue.rule);
   if (!rule) {
     return `unknown rule "${issue.rule}"`;
@@ -43,14 +54,23 @@ export function rejectReason(
     return 'no evidence quoted';
   }
   const start = Math.max(0, issue.line - 1 - LINES_BEFORE);
-  const window = squash(sourceLines.slice(start, issue.line + LINES_AFTER).join('\n'));
-  if (!containsInOrder(window, evidence)) {
+  const nearby = sourceLines.slice(start, issue.line + LINES_AFTER);
+  if (!containsInOrder(squash(nearby.join('\n')), evidence)) {
     return `evidence not found near line ${issue.line}`;
   }
-  if (rule.anchor && !rule.anchor.test(evidence)) {
+  if (rule.anchor && !rule.anchor.test(evidence) && !rule.anchor.test(quotedLine(nearby, evidence))) {
     return `evidence does not match anchor ${rule.anchor}`;
   }
   return null;
+}
+
+/**
+ * The full source line the quote starts on. Models often drop the quotes around a string
+ * or the `//` of a comment, so the anchor is also checked against the real line.
+ */
+function quotedLine(nearby: readonly string[], evidence: string): string {
+  const first = squash(evidence.split(/\.\.\.|…|\n/).find((part) => squash(part)) ?? '');
+  return nearby.find((line) => first && squash(line).includes(first)) ?? '';
 }
 
 export function verifyIssues(

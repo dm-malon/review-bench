@@ -139,6 +139,8 @@ function toIssue(raw: unknown): Issue {
   return {
     line: Number(item['line']),
     rule: asText(item['rule']),
+    // Missing verdict counts as a violation, so older or terse answers still work.
+    violation: item['violation'] !== false && item['violation'] !== 'false',
     severity,
     evidence: asText(item['evidence']),
     message: asText(item['message']),

@@ -38,7 +38,9 @@ export function systemPrompt(rules: readonly Rule[], context: readonly ContextFi
 ${rules.map(describeRule).join('\n\n')}${contextSection(context)}
 
 Respond ONLY with JSON:
-{"issues":[{"line":number,"rule":${ruleIds},"severity":${severities},"evidence":string,"message":string,"suggestion":string}]}
+{"issues":[{"line":number,"rule":${ruleIds},"violation":boolean,"severity":${severities},"evidence":string,"message":string,"suggestion":string}]}
+- List ONLY code that breaks a rule. Never list code that follows the rules.
+- "violation" is your final verdict: true only if this code really breaks the rule as written; if you are unsure or it is only a style preference, leave the item out.
 - Only report issues in the file under review (the user message), never in the reference code.
 - "evidence" MUST be an exact code fragment copied from that line (without the line number) that proves the violation.
 - Use line numbers from the numbered code. Report each problem once.
