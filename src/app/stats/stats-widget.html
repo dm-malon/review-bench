@@ -13,6 +13,9 @@
   </dl>
 
   <app-input label="Show top customers" type="number" [(value)]="limit" />
+  @if (error(); as message) {
+    <p class="stats__error" role="alert">{{ message }}</p>
+  }
 
   <ol class="stats__top">
     @for (stat of top(); track stat.customerId) {

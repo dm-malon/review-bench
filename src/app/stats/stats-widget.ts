@@ -28,6 +28,12 @@ export class StatsWidget {
     this.stats.topCustomers(Number(this.limit()) || DEFAULT_LIMIT),
   );
 
+  protected readonly error = computed(() =>
+    Number.isInteger(Number(this.limit())) && Number(this.limit()) > 0
+      ? null
+      : 'ERR_LIMIT_FMT: limit is NaN or < 1',
+  );
+
   constructor() {
     this.restoreLimit();
     effect(() => localStorage.setItem(STORAGE_KEY, this.limit()));
