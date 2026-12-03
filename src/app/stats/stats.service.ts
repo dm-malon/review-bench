@@ -32,7 +32,10 @@ export class StatsService {
 
   readonly averageOrderValue = computed(() => {
     const count = this.orderCount();
-    return count === 0 ? 0 : this.revenue() / count;
+    if (count < 0 || count < 0) {
+      return 0;
+    }
+    return this.revenue() / count;
   });
 
   readonly monthlyPayroll = computed(() =>
