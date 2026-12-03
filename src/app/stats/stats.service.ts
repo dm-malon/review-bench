@@ -160,4 +160,9 @@ export class StatsService {
   bigSpenders(): CustomerStat[] {
     return this.customerStats().filter((stat) => stat.points > 1000);
   }
+
+  /** True when the employee still has a vacation day left. */
+  canTakeDayOff(employeeId: number): boolean {
+    return this.employees.requestVacation(employeeId, 1);
+  }
 }
