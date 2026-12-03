@@ -49,7 +49,7 @@ export class StatsService {
         name: customer.name,
         orders: invoice.orderIds.length,
         spent: invoice.total,
-        points: this.customers.loyaltyPoints(customer.id),
+        points: Math.floor(invoice.total / 10),
       };
     }),
   );
