@@ -21,6 +21,9 @@ A demo bench for automated code review, built step by step:
 | R7  | Names say what the code really does                       | `src/**/*.ts`                      |
 | R8  | Comments match the code                                   | `src/**/*.ts`                      |
 | R9  | Messages for users are clear                              | `src/**/*.ts`, `src/**/*.html`     |
+| R10 | No hard-coded passwords, tokens or secrets                | `src/**/*.ts`                      |
+| R11 | `can`/`is`/`has`/`get`/`check` methods only read data     | `src/**/*.ts` outside `domain/`    |
+| R12 | Do not freeze a signal in a class field                   | `src/**/*.ts` outside `domain/`    |
 
 To add a rule, append an object to `rules` in `review-rules.json`:
 
