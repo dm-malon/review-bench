@@ -1,4 +1,4 @@
-import { Injectable, computed, inject } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { CustomerService } from '../domain/customer/customer.service';
 import { EmployeeService } from '../domain/employee/employee.service';
 import { CustomerStat, StatsSummary } from './stats.model';
@@ -42,6 +42,7 @@ export class StatsService {
   );
 
   readonly summary = computed<StatsSummary>(() => {
+    const generatedAt = new Date();
     const summary: StatsSummary = {
       customers: this.customers.all().length,
       revenue: this.revenue(),
